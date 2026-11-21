@@ -1,0 +1,9 @@
+# Blacklist everything, then whitelist this project's files.
+*
+!*/
+!README.md
+!.gitignore
+!data/raw/**
+!data/processed/**
+!tableau/**
+!deliverables/**
