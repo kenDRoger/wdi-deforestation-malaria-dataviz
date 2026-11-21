@@ -10,7 +10,7 @@ malaria incidence in high-deforestation zones?
 
 **Framing.** Global scope (as approved in the proposal), Sub-Saharan-Africa-centered analysis: SSA
 is where this dataset can actually see the relationship — 45 of 48 entities report malaria with
-6.2% of country-years missing, against 51.5% missing globally. Verified figures for both scales
+6.2% of country-years missing, against 51.5% missing globally.
 
 ## Repository layout
 
@@ -18,18 +18,23 @@ is where this dataset can actually see the relationship — 45 of 48 entities re
 .
 ├── data/
 │   ├── raw/            World Bank WDI payloads, downloaded as-is (5 .xls files)
-│   └── processed/      FInal_output.csv — Tableau Prep output consumed by the workbook
+│   └── processed/      FInal_output.csv — the analysis table the workbook connects to
 ├── tableau/
-│   ├── Course-Project.twb   Tableau Desktop workbook (worksheets + 2 dashboards)
+│   ├── Course-Project.twb        Tableau Desktop workbook: worksheets, calculations, dashboards
 │   └── prep/
-│       ├── flow2.tfl              Tableau Prep flow (reshape, join, derive, filter)
-│       └── verify_numbers.py      Recomputes the report's figures from data/raw (70 checks)
+│       ├── flow2.tfl             Tableau Prep flow (reshape, join, derive, filter)
+│       ├── build_final_output.py Builds FInal_output.csv from data/raw
+│       └── verify_numbers.py     Recomputes the report's figures from data/raw (73 checks)
 ├── deliverables/
 │   ├── report.md                                  Full paper, sections I–VII, ACM structure
 │   ├── figures/                                   6 charts embedded in report.md
 │   ├── Course-Project_4CSE_Group5-1.pdf           Earlier PDF (Sections I–V only)
 │   └── Data Visualization Project Proposal Group 5.pptx   Approved proposal
 ```
+
+The visualization work is in `tableau/Course-Project.twb` (workbook: sheets, calculated fields,
+dashboards) and `tableau/prep/flow2.tfl` (data preparation flow). Those files are the deliverables;
+the Python scripts under `tableau/prep/` reproduce their data pipeline outside Tableau.
 
 ## Data
 
@@ -51,21 +56,23 @@ excluded from any total.
 ## Quick start
 
 1. Download the five indicators above into `data/raw/` (same filenames).
-2. Build the analysis dataset without leaving the repo:
+2. Open `tableau/prep/flow2.tfl` in Tableau Prep Builder, repoint the five inputs at `data/raw/`,
+   and run the flow to write `FInal_output.csv` into `data/processed/`. The flow keeps years
+   1999–2023 because the 2000 forest-loss value needs the 1999 forest area; the display window
+   starts at 2000 inside the workbook.
+3. Open `tableau/Course-Project.twb` and repoint the `FInal_output` text connection at
+   `data/processed/FInal_output.csv`.
+4. Without Tableau, the same file comes from the repo:
 
    ```
    pip install --user xlrd        # once; pandas, numpy, scipy are assumed
    python3 tableau/prep/build_final_output.py
    ```
 
-   It writes `data/processed/FInal_output.csv` (6,600 rows, years 1999–2023, 264 entities with
-   aggregates flagged) in the exact 17-column schema the workbook's text connection expects.
-3. Open `tableau/Course-Project.twb` and repoint the `FInal_output` text connection at
-   `data/processed/FInal_output.csv`.
+   It writes the identical 6,600-row, 17-column table the workbook's text connection expects.
 
-**Not in the repo:** the Tableau Public dashboard link, and the metadata join table (the builder
-script reads region and income group straight from the `Metadata - Countries` sheet inside the raw
-workbooks, so no extra download is needed).
+**Not in the repo:** the Tableau Public dashboard link. Region and income group come from the
+`Metadata - Countries` sheet inside each raw workbook, so no extra download is needed.
 
 ## Reproducing the report's numbers
 
@@ -82,11 +89,6 @@ Sub-Saharan-Africa trends. Exit code 0 means the dataset matches the report.
 
 Tableau Prep Builder (data preparation) · Tableau Desktop (calculated fields, visualizations) ·
 Tableau Public (published dashboard). SAS Viya is permitted by the brief but not used.
-
-## Known gaps
-
-- The workbook has no time-series, region-comparison, or map worksheet yet; the report's trend and
-  regional claims are not yet backed by a dashboard view.
 
 ## Contributors
 
