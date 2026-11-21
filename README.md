@@ -45,12 +45,21 @@ excluded from any total.
 ## Quick start
 
 1. Download the five indicators above into `data/raw/` (same filenames).
-2. Open `tableau/prep/flow2.tfl` in Tableau Prep Builder, repoint the five **LoadExcel** inputs at
-   `data/raw/`, and run the flow. It writes `FInal_output.csv`. Keep years 1999–2023 in the output:
-3. Save the output to `data/processed/FInal_output.csv`.
-4. Open `tableau/Course-Project.twb` and repoint the `FInal_output` text connection at that file.
+2. Build the analysis dataset without leaving the repo:
 
-**Not in the repo:** `FInal_output.csv` (a generated artifact, rebuildable in step 2), the Tableau
+   ```
+   pip install --user xlrd        # once; pandas, numpy, scipy are assumed
+   python3 tableau/prep/build_final_output.py
+   ```
+
+   It writes `data/processed/FInal_output.csv` (6,600 rows, years 1999–2023, 264 entities with
+   aggregates flagged) in the exact 17-column schema the workbook's text connection expects.
+3. Open `tableau/Course-Project.twb` and repoint the `FInal_output` text connection at
+   `data/processed/FInal_output.csv`.
+
+**Not in the repo:** the Tableau Public dashboard link, and the metadata join table (the builder
+script reads region and income group straight from the `Metadata - Countries` sheet inside the raw
+workbooks, so no extra download is needed).
 
 ## Reproducing the report's numbers
 
