@@ -25,7 +25,9 @@ is where this dataset can actually see the relationship — 45 of 48 entities re
 │       ├── flow2.tfl              Tableau Prep flow (reshape, join, derive, filter)
 │       └── verify_numbers.py      Recomputes the report's figures from data/raw (70 checks)
 ├── deliverables/
-│   ├── Course-Project_4CSE_Group5-1.pdf          Written report
+│   ├── report.md                                  Full paper, sections I–VII, ACM structure
+│   ├── figures/                                   6 charts embedded in report.md
+│   ├── Course-Project_4CSE_Group5-1.pdf           Earlier PDF (Sections I–V only)
 │   └── Data Visualization Project Proposal Group 5.pptx   Approved proposal
 ```
 
