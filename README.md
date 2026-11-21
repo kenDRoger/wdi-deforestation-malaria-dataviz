@@ -8,6 +8,10 @@ SDG 3 (Good Health and Well-being) · SDG 15 (Life on Land)
 countries and regions from 2000 to 2023, and to what extent does rural population density amplify
 malaria incidence in high-deforestation zones?
 
+**Framing.** Global scope (as approved in the proposal), Sub-Saharan-Africa-centered analysis: SSA
+is where this dataset can actually see the relationship — 45 of 48 entities report malaria with
+6.2% of country-years missing, against 51.5% missing globally. Verified figures for both scales
+
 ## Repository layout
 
 ```
