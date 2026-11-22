@@ -6,7 +6,8 @@ Run from the repository root:
     python3 tableau/prep/build_final_output.py
 
 Output schema matches what tableau/Course-Project.twb expects from its text
-connection (17 columns, exact names). Years 1999-2023 are kept on purpose:
+connection (its 17 columns, exact names) plus Forest Lost 1Yr, which the Prep
+flow also outputs. Years 1999-2023 are kept on purpose:
 the 2000 forest-loss value needs the 1999 forest area. Missing cells are written as empty, never zero. Aggregate World Bank
 entities are kept but flagged IsAggregate=true.
 """
@@ -39,9 +40,12 @@ FILES = {
 YEARS = [str(y) for y in range(1960, 2026)]
 YEAR_MIN, YEAR_MAX = 1999, 2023
 
-# Column order must match the workbook's text connection (ordinal 0-16).
+# Column order follows the workbook's text connection; Forest Lost 1Yr sits
+# with the forest measures, mirroring the Prep flow's output layout. Tableau
+# binds text-connection fields by header name, not position.
 COLUMNS = [
     "Forest Area (sq. km)",
+    "Forest Lost 1Yr",
     "Rural Population Density (per sq. km of land area)",
     "Rural Population",
     "Land area (sq. km)",
@@ -94,6 +98,39 @@ def load_metadata(path: Path) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def add_forest_lost(df: pd.DataFrame) -> pd.DataFrame:
+    """Bake annual net forest loss into the output, mirroring the Tableau Prep flow's
+    MultiRowCalc node — but with the workbook's stricter year-contiguity guard: a
+    loss value is only written when the previous row is exactly Year - 1 and both
+    forest areas are non-null. Missing stays missing; it is never zero."""
+    df = df.sort_values(["Country Code", "Year"])
+    prev_area = df.groupby("Country Code")["Forest Area (sq. km)"].shift(1)
+    prev_year = df.groupby("Country Code")["Year"].shift(1)
+    contiguous = prev_year == df["Year"] - 1
+    df["Forest Lost 1Yr"] = prev_area - df["Forest Area (sq. km)"]
+    df.loc[~(contiguous & prev_area.notna() & df["Forest Area (sq. km)"].notna()), "Forest Lost 1Yr"] = np.nan
+    return df
+
+
+def drop_empty_countries(df: pd.DataFrame) -> pd.DataFrame:
+    """Mirror the Prep flow's Clean node: drop countries with no valid observation in
+    any of forest %, malaria, rural %, or land area. Currently a no-op on this data
+    (every entity reports something); kept as a safety net so the CSV and a
+    re-run of the Prep flow agree on row membership."""
+    observed = [
+        "Forest area (% of land area)",
+        "Incidence of malaria (per 1,000 population at risk)",
+        "Rural population (% of total population)",
+        "Land area (sq. km)",
+    ]
+    valid = df.groupby("Country Name")[observed].transform(lambda g: g.notna()).sum(axis=1)
+    keep = df["Country Name"].map(df.groupby("Country Name")[observed].apply(lambda g: g.notna().sum().sum()) > 0)
+    dropped = sorted(set(df.loc[~keep, "Country Name"]))
+    if dropped:
+        log.info(f"  dropped {len(dropped)} countries with no valid data: {', '.join(dropped)}")
+    return df[keep].copy()
+
+
 def main() -> int:
     frames = [load_indicator(RAW / path, name) for name, path in FILES.items()]
     panel = reduce(lambda a, b: a.merge(b, on=["Country Code", "Country Name", "Year"], how="outer"), frames)
@@ -106,11 +143,13 @@ def main() -> int:
     panel["Rural Population Density (per sq. km of land area)"] = panel["Rural Population"] / panel["Land area (sq. km)"]
 
     panel = panel[(panel.Year >= YEAR_MIN) & (panel.Year <= YEAR_MAX)].copy()
+    panel = drop_empty_countries(panel)
     panel["IsAggregate"] = np.where(panel.Region == "", "true", "false")
     # Join artifacts the workbook's connection still references.
     panel["Indicator Code"] = ""
     panel["Country Code-1"] = panel["Country Code"]
     panel["TableName"] = "FInal_output"
+    panel = add_forest_lost(panel)
 
     out = panel[COLUMNS]
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -120,7 +159,6 @@ def main() -> int:
     log.info(f"wrote {len(out)} rows to {OUT.relative_to(ROOT)}")
     log.info(f"  entities {panel['Country Code'].nunique()} (aggregates {(panel.IsAggregate == 'true').sum()})")
     log.info(f"  real-entity rows {len(real)}, years {YEAR_MIN}-{YEAR_MAX}")
-    log.info("  forest loss 1Yr is a Desktop table calculation, not a column here")
     return 0
 
 
