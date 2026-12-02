@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8' ?>
 
 <!-- build 20262.26.1022.1144                               -->
-<workbook _.fcp.WorkbookFingerprinting.true...author-id='e546b8b1745fe6689f2ed13f207e7ab16154da60f2c8992e11677b691e7d069c' _.fcp.WorkbookFingerprinting.true...creator-author-id='34bc0cf3e59e4cdefa77d2a315096f0e1e2aeab53fdc5435dcf1c243011cd17a' _.fcp.WorkbookFingerprinting.true...creator-license-type='paid' _.fcp.WorkbookFingerprinting.true...creator-machine-id='34bc0cf3e59e4cdefa77d2a315096f0e1e2aeab53fdc5435dcf1c243011cd17a' _.fcp.WorkbookFingerprinting.true...license-type='paid' _.fcp.WorkbookFingerprinting.true...machine-id='34bc0cf3e59e4cdefa77d2a315096f0e1e2aeab53fdc5435dcf1c243011cd17a' original-version='18.1' source-build='2026.2.4 (20262.26.1022.1144)' source-platform='win' version='18.1' xml:base='https://public.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='34bc0cf3e59e4cdefa77d2a315096f0e1e2aeab53fdc5435dcf1c243011cd17a' _.fcp.WorkbookFingerprinting.true...creator-author-id='34bc0cf3e59e4cdefa77d2a315096f0e1e2aeab53fdc5435dcf1c243011cd17a' _.fcp.WorkbookFingerprinting.true...creator-license-type='paid' _.fcp.WorkbookFingerprinting.true...creator-machine-id='34bc0cf3e59e4cdefa77d2a315096f0e1e2aeab53fdc5435dcf1c243011cd17a' _.fcp.WorkbookFingerprinting.true...license-type='paid' _.fcp.WorkbookFingerprinting.true...machine-id='34bc0cf3e59e4cdefa77d2a315096f0e1e2aeab53fdc5435dcf1c243011cd17a' original-version='18.1' source-build='2026.2.4 (20262.26.1022.1144)' source-platform='win' version='18.1' xml:base='https://public.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
   <document-format-change-manifest>
     <AccessibleZoneTabOrder />
     <AnimationOnByDefault />
@@ -2249,8 +2249,8 @@
         <devicelayout auto-generated='true' name='Phone'>
           <size maxheight='2450' minheight='2450' sizing-mode='vscroll' />
           <zones>
-            <zone h='100000' id='82' type-v2='layout-basic' w='100000' x='0' y='0'>
-              <zone h='98142' id='81' param='vert' type-v2='layout-flow' w='99034' x='483' y='929'>
+            <zone h='100000' id='86' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98142' id='85' param='vert' type-v2='layout-flow' w='99034' x='483' y='929'>
                 <zone forceUpdate='true' h='10788' id='3' type-v2='text' w='81632' x='483' y='929'>
                   <formatted-text>
                     <run bold='true' fontcolor='#000000' fontname='Arial Black' fontsize='16'>Health &amp; Land Use Dashboard</run>
@@ -2563,8 +2563,8 @@
         <devicelayout auto-generated='true' name='Phone'>
           <size maxheight='1600' minheight='1600' sizing-mode='vscroll' />
           <zones>
-            <zone h='100000' id='57' type-v2='layout-basic' w='100000' x='0' y='0'>
-              <zone h='98142' id='56' param='vert' type-v2='layout-flow' w='99034' x='483' y='929'>
+            <zone h='100000' id='61' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98142' id='60' param='vert' type-v2='layout-flow' w='99034' x='483' y='929'>
                 <zone forceUpdate='true' h='9989' id='3' type-v2='text' w='90216' x='483' y='929'>
                   <formatted-text>
                     <run bold='true' fontcolor='#000000' fontname='Benton Sans Book' fontsize='20'>Malaria and Forest Change Across Countries</run>
