@@ -28,6 +28,7 @@ is where this dataset can actually see the relationship — 45 of 48 entities re
 ├── deliverables/
 │   ├── report.md                                  Full paper, sections I–VII, ACM structure
 │   ├── figures/                                   6 charts embedded in report.md
+│   │   └── make_figures.ipynb                     Regenerates all 6 charts from the CSV
 │   ├── Course-Project_4CSE_Group5-1.pdf           Earlier PDF (Sections I–V only)
 │   └── Data Visualization Project Proposal Group 5.pptx   Approved proposal
 ```
